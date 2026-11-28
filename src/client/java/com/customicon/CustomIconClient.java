@@ -11,6 +11,6 @@ public class CustomIconClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        LOGGER.info("CustomIcon mod loaded - taskbar icon will be replaced with logo.png");
+        LOGGER.info("CustomIcon mod loaded - taskbar icon will be replaced with icon.png");
     }
 }

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "customicon",
   "version": "${version}",
-  "name": "Custom Icon",
-  "description": "Replaces the Minecraft taskbar icon with your own logo.png, no config, just drop the \"icon.png\" in the mods folder or in the instance root folder ",
+  "name": "Icon Modifier",
+  "description": "Change your Minecraft window icon from an in-game menu. Import a PNG, reload icon.png, or restore the original icon.",
   "authors": [
     "§dwavedtime",
     {
@@ -19,7 +19,11 @@
       }
     }
   ],
-  "contact": {},
+  "contact": {
+    "sources": "https://github.com/IamSboby/custom-icon-mcmod",
+    "issues": "https://github.com/IamSboby/custom-icon-mcmod/issues",
+    "homepage": "https://modrinth.com/mod/icon-modifier"
+  },
   "license": "MIT",
   "icon": "assets/customlogo/icon.png",
   "environment": "client",
@@ -35,10 +39,9 @@
     "customicon.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.15.0",
-    "minecraft": "~1.21.1",
-    "java": ">=21",
-    "fabric-api": "*"
+    "fabricloader": ">=0.18.4",
+    "minecraft": "${minecraft}",
+    "java": ">=${java}"
   },
   "suggests": {
     "modmenu": "*"

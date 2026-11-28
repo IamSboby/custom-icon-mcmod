@@ -2,85 +2,42 @@ plugins {
     id 'net.fabricmc.fabric-loom-remap' version '1.17.12'
     id 'maven-publish'
 }
-
-version = project.mod_version
-group = project.maven_group
-
-base {
-    archivesName = project.archives_base_name
-}
-
-repositories {
-    maven {
-        name = 'TerraformersMC'
-        url = 'https://maven.terraformersmc.com/releases/'
-    }
-}
-
+def targets = new groovy.json.JsonSlurper().parse(file('versions.json'))
+def target = targets.find { it.minecraft == (project.findProperty('mc') ?: '1.21.1') }
+if (target == null) throw new GradleException('Unknown mc target; see versions.json')
+def javaTarget = target.minecraft in ['1.20.1', '1.20.4'] ? 17 : 21
+version = "3.0.0+mc${target.minecraft}"
+group = 'com.customicon'
+base { archivesName = 'icon-modifier' }
+layout.buildDirectory = file("build/${target.minecraft}")
+repositories { maven { url = 'https://maven.terraformersmc.com/releases/' } }
 loom {
     splitEnvironmentSourceSets()
-
-    mods {
-        'customlogo' {
-            sourceSet sourceSets.main
-            sourceSet sourceSets.client
-        }
-    }
+    mods { customicon { sourceSet sourceSets.main; sourceSet sourceSets.client } }
 }
-
 dependencies {
-    minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
-
-    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-    modCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+    minecraft "com.mojang:minecraft:${target.minecraft}"
+    mappings "net.fabricmc:yarn:${target.yarn}:v2"
+    modImplementation 'net.fabricmc:fabric-loader:0.18.4'
+    modCompileOnly "com.terraformersmc:modmenu:${target.modmenu}"
 }
-
 processResources {
-    inputs.property 'version', project.version
-
-    filesMatching('fabric.mod.json') {
-        expand 'version': project.version
-    }
+    inputs.properties(version: project.version, minecraft: target.minecraft, java: javaTarget)
+    filesMatching('fabric.mod.json') { expand(version: project.version, minecraft: target.minecraft, java: javaTarget) }
 }
-
-tasks.withType(JavaCompile).configureEach {
-    options.release = 21
+processClientResources {
+    inputs.property('java', javaTarget)
+    filesMatching('customicon.mixins.json') { expand(java: javaTarget) }
 }
+tasks.withType(JavaCompile).configureEach { options.release = javaTarget; options.encoding = 'UTF-8' }
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) }; withSourcesJar() }
+jar { from('LICENSE') { rename { "${it}_icon-modifier" } } }
+tasks.withType(AbstractCopyTask).configureEach { exclude '**/desktop.ini'; exclude '**/*.backup-*' }
 
-java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
-    }
-
-    withSourcesJar()
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+sourceSets.test.compileClasspath += sourceSets.client.output + sourceSets.client.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.client.output + sourceSets.client.runtimeClasspath
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
 }
-
-jar {
-    inputs.property 'archivesName', project.base.archivesName
-
-    from('LICENSE') {
-        rename { "${it}_${project.base.archivesName}" }
-    }
-}
-
-publishing {
-    publications {
-        create('mavenJava', MavenPublication) {
-            artifactId = project.archives_base_name
-            from components.java
-        }
-    }
-
-    repositories {
-    }
-}
-// WINDOWS_DUPLICATE_FIX
-tasks.withType(AbstractCopyTask).configureEach {
-    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-    exclude '**/desktop.ini'
-    exclude 'desktop.ini'
-}
+test { useJUnitPlatform() }
