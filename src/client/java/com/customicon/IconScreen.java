@@ -7,7 +7,7 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Util;
 import java.nio.file.Path;
 import java.util.List;
-public final class IconScreen extends Screen {
+public final class IconScreen extends IconScreenBase {
     private final Screen parent;
     private TextFieldWidget path;
     private Text status = Text.translatable("customicon.hint");
@@ -40,7 +40,7 @@ public final class IconScreen extends Screen {
         try { action.run(); status = Text.translatable("customicon.success"); }
         catch (Exception e) { status = Text.translatable("customicon.error", e.getMessage()); CustomIconClient.LOGGER.warn("Icon action failed", e); }
     }
-    @Override public void filesDragged(List<Path> paths) {
+    @Override protected void handleFiles(List<Path> paths) {
         if (!paths.isEmpty()) { path.setText(paths.get(0).toString()); run(() -> IconService.importIcon(paths.get(0), client.getWindow().getHandle())); }
     }
     @Override public void render(DrawContext context, int mouseX, int mouseY, float delta) {
@@ -53,4 +53,5 @@ public final class IconScreen extends Screen {
     }
     @Override public void close() { client.setScreen(parent); }
 }
+
 

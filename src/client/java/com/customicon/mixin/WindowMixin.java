@@ -1,5 +1,6 @@
 package com.customicon.mixin;
 import com.customicon.IconService;
+import com.customicon.WindowIcons;
 import net.minecraft.client.util.Window;
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.glfw.GLFWImage;
@@ -12,9 +13,10 @@ public abstract class WindowMixin {
     @Shadow private long handle;
     @Redirect(method = "setIcon", at = @At(value = "INVOKE", target = "Lorg/lwjgl/glfw/GLFW;glfwSetWindowIcon(JLorg/lwjgl/glfw/GLFWImage$Buffer;)V", remap = false))
     private void customicon$captureDefault(long window, GLFWImage.Buffer images) {
-        IconService.rememberDefaults(images);
+        WindowIcons.rememberDefaults(images);
         GLFW.glfwSetWindowIcon(window, images);
     }
     @Inject(method = "setIcon", at = @At("RETURN"))
     private void customicon$apply(CallbackInfo ci) { IconService.startup(handle); }
 }
+

@@ -17,10 +17,11 @@ $results=foreach($target in $targets) {
         $entry=$zip.GetEntry('com/customicon/IconScreen.class').Open()
         try { $bytes=[byte[]]::new(8); $null=$entry.Read($bytes,0,8) } finally { $entry.Dispose() }
         $major=($bytes[6]*256)+$bytes[7]
-        $expected=if($mc -in '1.20.1','1.20.4'){61}else{65}
+        $expected=if($mc -in '1.20.1','1.20.4'){61}elseif($mc.StartsWith('26.')){69}else{65}
         if($major -ne $expected) { throw "Wrong Java class version $major in $file" }
         [PSCustomObject]@{minecraft=$mc;artifact=$file;sha512=(Get-FileHash $file -Algorithm SHA512).Hash.ToLowerInvariant();java_class_major=$major;archive_verified=$true;runtime_verified=$false}
     } finally { $zip.Dispose() }
 }
 $results | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $root 'verification.json')
 $results | Select-Object minecraft,java_class_major,archive_verified,runtime_verified | Format-Table
+

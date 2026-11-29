@@ -38,5 +38,20 @@
     "minecraft": "1.21.11",
     "yarn": "1.21.11+build.6",
     "modmenu": "17.0.1"
+  },
+  {
+    "minecraft": "26.1.2",
+    "java": 25,
+    "modmenu": "18.0.2"
+  },
+  {
+    "minecraft": "26.2",
+    "java": 25,
+    "modmenu": "20.0.3"
+  },
+  {
+    "minecraft": "26.3",
+    "java": 25,
+    "modmenu": "21.0.1"
   }
 ]

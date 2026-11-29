@@ -22,15 +22,15 @@ the launcher's instance artwork. Invalid images leave the current icon intact.
 
 ## Build and compatibility
 
-Use JDK 21 and the included Gradle wrapper:
+Use JDK 21 for Minecraft 1.x, or JDK 25 for Minecraft 26.x, and the included Gradle wrapper:
 
 ```
 ./gradlew build -Pmc=1.21.1
 ```
 
-Targets and pinned mappings/Mod Menu versions are in `versions.json`.
+Targets: 1.20.1, 1.20.4, 1.20.6, 1.21.1, 1.21.4, 1.21.5, 1.21.8, 1.21.11, 26.1.2, 26.2 and 26.3. Pinned dependencies are in `versions.json`. Minecraft 26.x uses unobfuscated Mojang APIs; 26.3 has a separate SDL window-icon backend.
 Every artifact declares its exact Minecraft version; no untested version ranges.
-Minecraft 1.20.1 and 1.20.4 artifacts target Java 17; the rest target Java 21.
+Minecraft 1.20.1 and 1.20.4 artifacts target Java 17; the 1.21.x builds target Java 21, and 26.x builds target Java 25.
 Output: `build/<minecraft>/libs/icon-modifier-3.0.0+mc<minecraft>.jar`.
 Compilation does not replace an in-game smoke test. See `VERIFICATION.md`.
 
@@ -54,4 +54,5 @@ It never prints the token. Do not commit credentials.
 - [Source](https://github.com/IamSboby/custom-icon-mcmod)
 - License: MIT; original authors retained in `fabric.mod.json` and `LICENSE`.
 
-The requested move to the free Reversal GitHub organization is pending account setup.
+The requested move to the free ReversalMC GitHub organization (display name Reversal) is pending account setup.
+
