@@ -1,28 +1,55 @@
 # Icon Modifier
 
-Change Minecraft's window and taskbar icon from inside the game.
+Give your Minecraft window its own icon. **Icon Modifier 3.0.0** is a client-side Fabric mod that lets you import a PNG and change the window/taskbar icon from inside the game.
+
+## Change your icon in three steps
+
+1. Install the JAR for your **exact Minecraft version** in your instance's `mods` folder.
+2. Open **Options → Window icon**, or the mod's configuration screen through **Mod Menu**.
+3. Paste a PNG file path and select **Import PNG**, or drag a PNG onto the screen.
+
+The image is saved as **`icon.png`** in your instance folder and applied immediately. The menu includes English and Spanish translations.
 
 ## In-game controls
 
-Open **Options → Window icon**. If you use Mod Menu, its configuration button opens the same screen.
+| Control | What it does |
+| --- | --- |
+| Import PNG | Validates and imports a PNG from a path or drag-and-drop. |
+| Reload icon.png | Applies the image currently saved in your instance. |
+| Open instance folder | Opens the folder where your icon is stored. |
+| Restore original | Restores Minecraft's original window icon. This choice persists until you import or reload another icon. |
 
-- **Import PNG:** paste a file path or drop a PNG onto the screen. It is saved as `icon.png` in your instance folder.
-- **Reload icon.png:** apply an image you placed in the instance folder yourself.
-- **Open instance folder:** quickly find where to place your image.
-- **Restore original:** restore Minecraft's original window icon. This choice persists until you import or reload an icon.
+Importing backs up the previous `icon.png` as `icon.previous.png` (one previous image).
 
-The previous imported icon is backed up as `icon.previous.png`.
+## Using an existing image
 
-## Installation
+Place **`icon.png`** in your instance's main folder. The mod also checks `mods/icon.png` as a fallback. Use **Reload icon.png** after changing the file.
 
-Install Fabric Loader and the file matching your exact Minecraft version. Fabric API is not required. Mod Menu is optional.
+**Upgrading from an older release?** Rename `logo.png` to `icon.png`.
 
-Place `icon.png` in your instance's main folder, or in `mods/` as a fallback. The filename is **icon.png**, replacing the old `logo.png` convention.
+Use a PNG no larger than **4 MiB** and **1024 × 1024 pixels**. A square 32 × 32 or 64 × 64 image with transparency is recommended.
 
-Use a PNG up to 4 MiB and 1024 × 1024 pixels; 32 × 32 or 64 × 64 with transparency is recommended.
+## Downloads and requirements
 
-## Platform support
+There are **11 separate Fabric builds** for:
 
-This changes the operating-system window icon, not the launcher's instance artwork. Intended for Windows and Linux/X11. macOS Dock and Wayland window icons are not supported by GLFW's window-icon API.
+**1.20.1 · 1.20.4 · 1.20.6 · 1.21.1 · 1.21.4 · 1.21.5 · 1.21.8 · 1.21.11 · 26.1.2 · 26.2 · 26.3**
 
-Version 3.0.0 is a beta. Download only the artifact listed for your exact Minecraft version.
+Use only the file listed for your exact version; these are not continuous compatibility ranges.
+
+- **Fabric Loader:** 0.18.4+ for Minecraft 1.x; 0.19.5+ for Minecraft 26.x.
+- **Fabric API:** not required.
+- **Mod Menu:** optional.
+- **Client-side only:** install it on the computer running Minecraft.
+
+[Download on Modrinth](https://modrinth.com/mod/icon-modifier/versions)
+
+## Platform support and beta status
+
+The mod changes the operating-system window icon and, where supported by the desktop, its taskbar icon. It does not change Minecraft textures or the launcher's instance artwork.
+
+Windows and Linux/X11 are the intended targets. macOS Dock and Wayland icon behavior are not supported targets. Minecraft 26.3 uses an SDL backend; earlier builds use GLFW.
+
+**3.0.0 is a beta.** All 11 builds passed compilation and PNG tests, and uploaded file hashes were verified. The menu and native icon behavior still need in-game testing on each platform.
+
+[Source code](https://github.com/ReversalMC/custom-icon-mcmod) · [Report an issue](https://github.com/ReversalMC/custom-icon-mcmod/issues)
