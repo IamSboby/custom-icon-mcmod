@@ -1,11 +1,1 @@
-{
-    "required":  true,
-    "package":  "com.customicon.mixin",
-    "compatibilityLevel":  "JAVA_21",
-    "client":  [
-                   "WindowMixin"
-               ],
-    "injectors":  {
-                      "defaultRequire":  1
-                  }
-}
+{"required":true,"package":"com.customicon.mixin","compatibilityLevel":"JAVA_${java}","client":["WindowMixin","OptionsScreenMixin"],"injectors":{"defaultRequire":1}}

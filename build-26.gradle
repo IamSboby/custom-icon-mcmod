@@ -1,0 +1,38 @@
+plugins { id 'net.fabricmc.fabric-loom' version '1.17.12' }
+def targets = new groovy.json.JsonSlurper().parse(file('versions.json'))
+def target = targets.find { it.minecraft == project.property('mc') }
+version = "3.0.0+mc${target.minecraft}"
+group = 'com.customicon'
+base { archivesName = 'icon-modifier' }
+layout.buildDirectory = file("build/${target.minecraft}")
+repositories { maven { url = 'https://maven.terraformersmc.com/releases/' } }
+loom {
+    splitEnvironmentSourceSets()
+    mods { customicon { sourceSet sourceSets.main; sourceSet sourceSets.client } }
+}
+dependencies {
+    minecraft "com.mojang:minecraft:${target.minecraft}"
+    implementation 'net.fabricmc:fabric-loader:0.19.5'
+    compileOnly("com.terraformersmc:modmenu:${target.modmenu}") { transitive = false }
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+sourceSets.client.java.setSrcDirs(['src/shared/java', 'src/mc26/java',
+    target.minecraft == '26.3' ? 'src/backend/sdl/java' : 'src/backend/glfw/java',
+    target.minecraft == '26.3' ? 'src/compat/26sdl/java' : 'src/compat/26glfw/java',
+    target.minecraft == '26.1.2' ? 'src/compat/261/java' : 'src/compat/262/java'])
+sourceSets.test.compileClasspath += sourceSets.client.output + sourceSets.client.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.client.output + sourceSets.client.runtimeClasspath
+processResources {
+    inputs.properties(version: project.version, minecraft: target.minecraft, java: 25)
+    filesMatching('fabric.mod.json') { expand(version: project.version, minecraft: target.minecraft, java: 25); filter { it.replace('>=0.18.4', '>=0.19.5') } }
+}
+processClientResources {
+    inputs.property('java', 25)
+    filesMatching('customicon.mixins.json') { expand(java: 25) }
+}
+tasks.withType(JavaCompile).configureEach { options.release = 25; options.encoding = 'UTF-8' }
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) }; withSourcesJar() }
+jar { from('LICENSE') { rename { "${it}_icon-modifier" } } }
+tasks.withType(AbstractCopyTask).configureEach { exclude '**/desktop.ini'; exclude '**/*.backup-*' }
+test { useJUnitPlatform() }
