@@ -1,58 +1,86 @@
 # Icon Modifier
 
-A client-side Fabric mod to change the Minecraft window/taskbar icon while playing.
+Give your Minecraft window its own icon. **Icon Modifier 3.0.0** is a client-side Fabric mod that lets you import a PNG and change the window/taskbar icon from inside the game.
 
-## Use
+## Change your icon in three steps
 
-Install the JAR matching your exact Minecraft version. Use Fabric Loader 0.18.4+ for 1.x, or 0.19.5+ for 26.x.
-Open **Options > Window icon**, or the configuration button in optional **Mod Menu**.
-Paste a PNG's path and choose **Import PNG**, or drag the file onto this screen.
-The mod validates and copies it to your instance as `icon.png` and applies it immediately.
-The previous image is backed up as `icon.previous.png` (one previous import).
+1. Install the JAR for your **exact Minecraft version** in your instance's `mods` folder.
+2. Open **Options → Window icon**, or the mod's configuration screen through **Mod Menu**.
+3. Paste a PNG file path and select **Import PNG**, or drag a PNG onto the screen.
 
-You can also place `icon.png` directly in the instance directory (or `mods/` as fallback)
-and press **Reload icon.png**. **Restore original** restores the vanilla window icon
-and persists that choice until the next import/reload. Existing `logo.png` users
-must rename their image to `icon.png`.
+The image is saved as **`icon.png`** in your instance folder and applied immediately. The menu includes English and Spanish translations.
 
-PNG limit: 4 MiB and 1024 × 1024 pixels. Recommended: square 32 or 64 pixels, RGBA.
-Windows and X11 window icons are the intended targets. GLFW does not support
-changing the macOS Dock icon or Wayland window icon this way. This does not change
-the launcher's instance artwork. Invalid images leave the current icon intact.
+## In-game controls
 
-## Build and compatibility
+| Control | What it does |
+| --- | --- |
+| Import PNG | Validates and imports a PNG from a path or drag-and-drop. |
+| Reload icon.png | Applies the image currently saved in your instance. |
+| Open instance folder | Opens the folder where your icon is stored. |
+| Restore original | Restores Minecraft's original window icon. This choice persists until you import or reload another icon. |
 
-Use JDK 21 for Minecraft 1.x, or JDK 25 for Minecraft 26.x, and the included Gradle wrapper:
+Importing backs up the previous `icon.png` as `icon.previous.png` (one previous image).
 
-```
+## Using an existing image
+
+Place **`icon.png`** in your instance's main folder. The mod also checks `mods/icon.png` as a fallback. Use **Reload icon.png** after changing the file.
+
+**Upgrading from an older release?** Rename `logo.png` to `icon.png`.
+
+Use a PNG no larger than **4 MiB** and **1024 × 1024 pixels**. A square 32 × 32 or 64 × 64 image with transparency is recommended.
+
+## Downloads and requirements
+
+There are **11 separate Fabric builds** for:
+
+**1.20.1 · 1.20.4 · 1.20.6 · 1.21.1 · 1.21.4 · 1.21.5 · 1.21.8 · 1.21.11 · 26.1.2 · 26.2 · 26.3**
+
+Use only the file listed for your exact version; these are not continuous compatibility ranges.
+
+- **Fabric Loader:** 0.18.4+ for Minecraft 1.x; 0.19.5+ for Minecraft 26.x.
+- **Fabric API:** not required.
+- **Mod Menu:** optional.
+- **Client-side only:** install it on the computer running Minecraft.
+
+[Download on Modrinth](https://modrinth.com/mod/icon-modifier/versions)
+
+## Platform support and beta status
+
+The mod changes the operating-system window icon and, where supported by the desktop, its taskbar icon. It does not change Minecraft textures or the launcher's instance artwork.
+
+Windows and Linux/X11 are the intended targets. macOS Dock and Wayland icon behavior are not supported targets. Minecraft 26.3 uses an SDL backend; earlier builds use GLFW.
+
+**3.0.0 is a beta.** All 11 builds passed compilation and PNG tests, and uploaded file hashes were verified. The menu and native icon behavior still need in-game testing on each platform.
+
+[Source code](https://github.com/ReversalMC/custom-icon-mcmod) · [Report an issue](https://github.com/ReversalMC/custom-icon-mcmod/issues)
+
+## Building from source
+
+Use JDK 21 to build Minecraft 1.x targets, or JDK 25 for 26.x, with the included Gradle wrapper:
+
+```sh
 ./gradlew build -Pmc=1.21.1
 ```
 
-Targets: 1.20.1, 1.20.4, 1.20.6, 1.21.1, 1.21.4, 1.21.5, 1.21.8, 1.21.11, 26.1.2, 26.2 and 26.3. Pinned dependencies are in `versions.json`. Minecraft 26.x uses unobfuscated Mojang APIs; 26.3 has a separate SDL window-icon backend.
-Every artifact declares its exact Minecraft version; no untested version ranges.
-Minecraft 1.20.1 and 1.20.4 artifacts target Java 17; the 1.21.x builds target Java 21, and 26.x builds target Java 25.
+Pinned dependencies are in `versions.json`. Artifacts for 1.20.1 and 1.20.4 target Java 17; 1.20.6 and 1.21.x target Java 21; 26.x targets Java 25.
+
 Output: `build/<minecraft>/libs/icon-modifier-3.0.0+mc<minecraft>.jar`.
-Compilation does not replace an in-game smoke test. See `VERIFICATION.md`.
+See [VERIFICATION.md](VERIFICATION.md) for validation details.
 
-## Modrinth API publishing
+## Publishing to Modrinth
 
-Build and inspect every target first. Set `MODRINTH_TOKEN` privately in the process
-environment with create-version permission, then run:
+Set `MODRINTH_TOKEN` privately in the process environment with **Create versions** and **Write projects** permissions.
 
-```
+```sh
 pwsh -File scripts/verify-artifacts.ps1
 node scripts/publish-modrinth.mjs
 node scripts/publish-modrinth.mjs --publish
 ```
 
-The first command preflights without publishing. The second uploads beta releases
-via Modrinth's API, checks duplicate version hashes and verifies each uploaded SHA-512.
-It never prints the token. Do not commit credentials.
+The first command verifies local artifacts. The second performs a preflight without publishing. The third uploads beta versions, checks duplicate version hashes, verifies uploaded SHA-512 hashes, and updates the project description from `MODRINTH.md`.
 
-## Project
+Never commit credentials.
 
-- [Modrinth](https://modrinth.com/mod/icon-modifier)
-- [Source](https://github.com/IamSboby/custom-icon-mcmod)
-- License: MIT; original authors retained in `fabric.mod.json` and `LICENSE`.
+## License
 
-The requested move to the free ReversalMC GitHub organization (display name Reversal) is pending account setup.
+MIT. Original author credits remain in `fabric.mod.json` and `LICENSE`.
