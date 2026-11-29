@@ -4,7 +4,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Util;
+import java.awt.Desktop;
 import java.nio.file.Path;
 import java.util.List;
 public final class IconScreen extends Screen {
@@ -27,8 +27,9 @@ public final class IconScreen extends Screen {
         addRenderableWidget(Button.builder(Component.translatable("customicon.reload"), b -> run(() ->
             IconService.setEnabled(true, minecraft.getWindow().handle())
         )).bounds(x + 152, y + 26, 148, 20).build());
-        addRenderableWidget(Button.builder(Component.translatable("customicon.folder"), b ->
-            Util.getPlatform().openFile(IconService.root().toFile())
+        addRenderableWidget(Button.builder(Component.translatable("customicon.folder"), b -> run(() ->
+            Desktop.getDesktop().open(IconService.root().toFile())
+        )
         ).bounds(x, y + 52, 148, 20).build());
         addRenderableWidget(Button.builder(Component.translatable("customicon.restore"), b -> run(() ->
             IconService.setEnabled(false, minecraft.getWindow().handle())
@@ -53,6 +54,8 @@ public final class IconScreen extends Screen {
     }
     @Override public void onClose() { ClientUi.show(minecraft, parent); }
 }
+
+
 
 
 
