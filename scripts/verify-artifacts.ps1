@@ -19,9 +19,11 @@ $results=foreach($target in $targets) {
         $major=($bytes[6]*256)+$bytes[7]
         $expected=if($mc -in '1.20.1','1.20.4'){61}elseif($mc.StartsWith('26.')){69}else{65}
         if($major -ne $expected) { throw "Wrong Java class version $major in $file" }
-        [PSCustomObject]@{minecraft=$mc;artifact=$file;sha512=(Get-FileHash $file -Algorithm SHA512).Hash.ToLowerInvariant();java_class_major=$major;archive_verified=$true;runtime_verified=$false}
+        $testPath=Join-Path $root "build/$mc/test-results/test/TEST-com.customicon.PngDecoderTest.xml"
+        [xml]$tests=Get-Content $testPath -Raw
+        if ([int]$tests.testsuite.tests -ne 6 -or [int]$tests.testsuite.failures -ne 0 -or [int]$tests.testsuite.errors -ne 0 -or [int]$tests.testsuite.skipped -ne 0) { throw "PNG tests did not pass for $mc" }
+        [PSCustomObject]@{minecraft=$mc;artifact="build/$mc/libs/icon-modifier-3.0.0+mc$mc.jar";tests_passed=6;sha512=(Get-FileHash $file -Algorithm SHA512).Hash.ToLowerInvariant();java_class_major=$major;archive_verified=$true;runtime_verified=$false}
     } finally { $zip.Dispose() }
 }
 $results | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $root 'verification.json')
 $results | Select-Object minecraft,java_class_major,archive_verified,runtime_verified | Format-Table
-

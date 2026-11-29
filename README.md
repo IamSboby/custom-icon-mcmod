@@ -4,7 +4,7 @@ A client-side Fabric mod to change the Minecraft window/taskbar icon while playi
 
 ## Use
 
-Install the JAR matching your exact Minecraft version and Fabric Loader 0.18.4 or later.
+Install the JAR matching your exact Minecraft version. Use Fabric Loader 0.18.4+ for 1.x, or 0.19.5+ for 26.x.
 Open **Options > Window icon**, or the configuration button in optional **Mod Menu**.
 Paste a PNG's path and choose **Import PNG**, or drag the file onto this screen.
 The mod validates and copies it to your instance as `icon.png` and applies it immediately.
@@ -40,6 +40,7 @@ Build and inspect every target first. Set `MODRINTH_TOKEN` privately in the proc
 environment with create-version permission, then run:
 
 ```
+pwsh -File scripts/verify-artifacts.ps1
 node scripts/publish-modrinth.mjs
 node scripts/publish-modrinth.mjs --publish
 ```
@@ -55,4 +56,3 @@ It never prints the token. Do not commit credentials.
 - License: MIT; original authors retained in `fabric.mod.json` and `LICENSE`.
 
 The requested move to the free ReversalMC GitHub organization (display name Reversal) is pending account setup.
-

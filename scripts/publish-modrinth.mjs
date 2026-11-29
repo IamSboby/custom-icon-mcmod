@@ -19,12 +19,16 @@ const project = await api('project/icon-modifier');
 const existing = await api(`project/${project.id}/version`);
 const changelog = await fs.readFile(path.join(root, 'CHANGELOG.md'), 'utf8');
 // Preflight every artifact before publishing any version.
+const verification = JSON.parse(await fs.readFile(path.join(root, 'verification.json'), 'utf8'));
 const artifacts = [];
 for (const entry of matrix) {
   const version = `3.0.0+mc${entry.minecraft}`;
   const name = `icon-modifier-${version}.jar`;
   const bytes = await fs.readFile(path.join(root, 'build', entry.minecraft, 'libs', name));
   const sha512 = crypto.createHash('sha512').update(bytes).digest('hex');
+  const check = verification.find(v => v.minecraft === entry.minecraft);
+  if (!check?.archive_verified || check.tests_passed !== 6 || check.sha512 !== sha512)
+    throw new Error(`Artifact not verified or changed after verification: ${name}`);
   artifacts.push({ entry, version, name, bytes, sha512 });
 }
 for (const artifact of artifacts) {
