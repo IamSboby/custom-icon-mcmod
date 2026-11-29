@@ -10,5 +10,8 @@ pluginManagement {
     }
 }
 
-rootProject.name = 'icon-modifier'if (providers.gradleProperty('mc').getOrElse('').startsWith('26.')) { rootProject.buildFileName = 'build-26.gradle' }
+rootProject.name = 'icon-modifier'
+if (providers.gradleProperty('mc').getOrElse('').startsWith('26.')) { rootProject.buildFileName = 'build-26.gradle' }
+
+
 
