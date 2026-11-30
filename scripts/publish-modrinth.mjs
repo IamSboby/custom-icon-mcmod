@@ -7,7 +7,7 @@ const token = process.env.MODRINTH_TOKEN;
 const publish = process.argv.includes('--publish');
 const root = path.resolve(import.meta.dirname, '..');
 const matrix = JSON.parse(await fs.readFile(path.join(root, 'versions.json'), 'utf8'));
-const headers = { 'User-Agent': 'IconModifier/3.0.0 (github.com/IamSboby/custom-icon-mcmod)' };
+const headers = { 'User-Agent': 'IconModifier/3.0.1 (github.com/ReversalMC/custom-icon-mcmod)' };
 if (token) headers.Authorization = token;
 async function api(route, init = {}) {
   const response = await fetch(`https://api.modrinth.com/v2/${route}`, { ...init, headers: { ...headers, ...init.headers } });
@@ -22,12 +22,12 @@ const changelog = await fs.readFile(path.join(root, 'CHANGELOG.md'), 'utf8');
 const verification = JSON.parse(await fs.readFile(path.join(root, 'verification.json'), 'utf8'));
 const artifacts = [];
 for (const entry of matrix) {
-  const version = `3.0.0+mc${entry.minecraft}`;
+  const version = `3.0.1+mc${entry.minecraft}`;
   const name = `icon-modifier-${version}.jar`;
   const bytes = await fs.readFile(path.join(root, 'build', entry.minecraft, 'libs', name));
   const sha512 = crypto.createHash('sha512').update(bytes).digest('hex');
   const check = verification.find(v => v.minecraft === entry.minecraft);
-  if (!check?.archive_verified || check.tests_passed !== 6 || check.sha512 !== sha512)
+  if (!check?.archive_verified || check.tests_passed !== 8 || check.sha512 !== sha512)
     throw new Error(`Artifact not verified or changed after verification: ${name}`);
   artifacts.push({ entry, version, name, bytes, sha512 });
 }
@@ -41,7 +41,7 @@ for (const artifact of artifacts) {
   }
   if (!publish) { console.log(`Ready: ${name} (${bytes.length} bytes)`); continue; }
   const data = {
-    name: `Icon Modifier 3.0.0 — Fabric ${entry.minecraft}`,
+    name: `Icon Modifier 3.0.1 — Fabric ${entry.minecraft}`,
     version_number: version, project_id: project.id,
     changelog, game_versions: [entry.minecraft], loaders: ['fabric'],
     version_type: 'beta', featured: false,
@@ -62,7 +62,7 @@ if (publish) {
   // This URL remains valid after a normal GitHub transfer via GitHub's redirect.
   await api(`project/${project.id}`, {
     method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ body, source_url: 'https://github.com/IamSboby/custom-icon-mcmod', issues_url: 'https://github.com/IamSboby/custom-icon-mcmod/issues' })
+    body: JSON.stringify({ body, source_url: 'https://github.com/ReversalMC/custom-icon-mcmod', issues_url: 'https://github.com/ReversalMC/custom-icon-mcmod/issues' })
   });
   const verified = await api(`project/${project.id}`);
   if (verified.body !== body) throw new Error('Project description verification failed');

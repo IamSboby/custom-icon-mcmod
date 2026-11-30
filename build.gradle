@@ -6,7 +6,7 @@ def targets = new groovy.json.JsonSlurper().parse(file('versions.json'))
 def target = targets.find { it.minecraft == (project.findProperty('mc') ?: '1.21.1') }
 if (target == null) throw new GradleException('Unknown mc target; see versions.json')
 def javaTarget = target.minecraft in ['1.20.1', '1.20.4'] ? 17 : 21
-version = "3.0.0+mc${target.minecraft}"
+version = "3.0.1+mc${target.minecraft}"
 group = 'com.customicon'
 base { archivesName = 'icon-modifier' }
 layout.buildDirectory = file("build/${target.minecraft}")
@@ -44,3 +44,5 @@ test { useJUnitPlatform() }
 
 sourceSets.client.java.srcDir(target.minecraft in ['1.20.1', '1.20.4', '1.20.6', '1.21.1'] ? 'src/compat/legacy/java' : 'src/compat/modern/java')
 sourceSets.client.java.srcDirs('src/shared/java', 'src/backend/glfw/java')
+
+sourceSets.client.java.srcDir("src/compat/" + (target.minecraft == "1.20.1" ? "background1201" : target.minecraft == "1.20.4" ? "background1204" : "backgroundmodern") + "/java")

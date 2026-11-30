@@ -1,1 +1,14 @@
-{"customicon.title":"Icon Modifier","customicon.button":"Window icon","customicon.path":"PNG file path (or drop a PNG here)","customicon.import":"Import PNG","customicon.reload":"Reload icon.png","customicon.folder":"Open instance folder","customicon.restore":"Restore original","customicon.hint":"Import a PNG or place icon.png in the instance folder. Changes apply immediately. PNG: up to 1024 x 1024, 4 MiB.","customicon.success":"Icon updated successfully.","customicon.error":"Could not update icon: %s"}
+{
+  "customicon.title": "Window icon",
+  "customicon.button": "Icon…",
+  "customicon.path": "PNG image path",
+  "customicon.import": "Apply path",
+  "customicon.reload": "Reload icon",
+  "customicon.folder": "Open folder",
+  "customicon.restore": "Restore Minecraft icon",
+  "customicon.hint": "Choose a PNG or drop it here. Saved as icon.png. Maximum: 1024 × 1024 and 4 MiB.",
+  "customicon.success": "Icon updated successfully.",
+  "customicon.error": "Could not update icon: %s",
+  "customicon.subtitle": "Customize your Minecraft window icon",
+  "customicon.choose": "Choose image…"
+}

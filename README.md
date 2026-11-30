@@ -1,12 +1,12 @@
 # Icon Modifier
 
-Give your Minecraft window its own icon. **Icon Modifier 3.0.0** is a client-side Fabric mod that lets you import a PNG and change the window/taskbar icon from inside the game.
+Give your Minecraft window its own icon. **Icon Modifier 3.0.1** is a client-side Fabric mod that lets you import a PNG and change the window/taskbar icon from inside the game.
 
 ## Change your icon in three steps
 
 1. Install the JAR for your **exact Minecraft version** in your instance's `mods` folder.
-2. Open **Options → Window icon**, or the mod's configuration screen through **Mod Menu**.
-3. Paste a PNG file path and select **Import PNG**, or drag a PNG onto the screen.
+2. Open **Options → Icon…**, or the mod's configuration screen through **Mod Menu**.
+3. Select **Choose image…** and pick a PNG in the native file browser. You can also paste a path and choose **Apply path**, or drag a PNG onto the screen.
 
 The image is saved as **`icon.png`** in your instance folder and applied immediately. The menu includes English and Spanish translations.
 
@@ -14,16 +14,17 @@ The image is saved as **`icon.png`** in your instance folder and applied immedia
 
 | Control | What it does |
 | --- | --- |
-| Import PNG | Validates and imports a PNG from a path or drag-and-drop. |
-| Reload icon.png | Applies the image currently saved in your instance. |
-| Open instance folder | Opens the folder where your icon is stored. |
-| Restore original | Restores Minecraft's original window icon. This choice persists until you import or reload another icon. |
+| Choose image… | Opens the system file picker and imports the selected PNG. Cancel leaves the icon unchanged. |
+| Apply path | Validates and imports the PNG at the pasted path. Drag-and-drop also works. |
+| Reload icon | Applies the image currently saved in your instance. |
+| Open folder | Opens the folder where your icon is stored. |
+| Restore Minecraft icon | Restores Minecraft's original window icon. This choice persists until you import or reload another icon. |
 
 Importing backs up the previous `icon.png` as `icon.previous.png` (one previous image).
 
 ## Using an existing image
 
-Place **`icon.png`** in your instance's main folder. The mod also checks `mods/icon.png` as a fallback. Use **Reload icon.png** after changing the file.
+Place **`icon.png`** in your instance's main folder. The mod also checks `mods/icon.png` as a fallback. Use **Reload icon** after changing the file.
 
 **Upgrading from an older release?** Rename `logo.png` to `icon.png`.
 
@@ -50,7 +51,7 @@ The mod changes the operating-system window icon and, where supported by the des
 
 Windows and Linux/X11 are the intended targets. macOS Dock and Wayland icon behavior are not supported targets. Minecraft 26.3 uses an SDL backend; earlier builds use GLFW.
 
-**3.0.0 is a beta.** All 11 builds passed compilation and PNG tests, and uploaded file hashes were verified. The menu and native icon behavior still need in-game testing on each platform.
+**3.0.1 is a beta update in testing.** It fixes missing menu labels, restores the normal Minecraft menu background, and adds a native PNG picker. Runtime testing on every version and platform is still pending.
 
 [Source code](https://github.com/ReversalMC/custom-icon-mcmod) · [Report an issue](https://github.com/ReversalMC/custom-icon-mcmod/issues)
 
@@ -64,7 +65,7 @@ Use JDK 21 to build Minecraft 1.x targets, or JDK 25 for 26.x, with the included
 
 Pinned dependencies are in `versions.json`. Artifacts for 1.20.1 and 1.20.4 target Java 17; 1.20.6 and 1.21.x target Java 21; 26.x targets Java 25.
 
-Output: `build/<minecraft>/libs/icon-modifier-3.0.0+mc<minecraft>.jar`.
+Output: `build/<minecraft>/libs/icon-modifier-3.0.1+mc<minecraft>.jar`.
 See [VERIFICATION.md](VERIFICATION.md) for validation details.
 
 ## Publishing to Modrinth

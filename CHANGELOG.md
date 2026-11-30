@@ -1,3 +1,14 @@
+# Icon Modifier 3.0.1
+
+- Fix untranslated menu keys when running without Fabric API.
+- Restore Minecraft's normal menu background, with version-specific rendering adapters.
+- Add a native PNG file picker; cancellation leaves the icon unchanged.
+- Improve English/Spanish labels and arrange the main selection button above optional path controls.
+- Fix Open folder on Minecraft 26.x, where AWT is headless.
+- Preserve validation, backup, drag-and-drop, immediate application and restoration.
+
+This update is in beta testing. Compilation does not prove runtime compatibility on every platform.
+
 # Icon Modifier 3.0.0
 
 - In-game configuration from Options > Window icon, also available in Mod Menu.

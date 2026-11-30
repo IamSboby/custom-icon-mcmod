@@ -1,5 +1,6 @@
 package com.customicon.mixin;
 import com.customicon.IconScreen;
+import com.customicon.IconText;
 import com.customicon.ClientUi;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
@@ -14,7 +15,7 @@ public abstract class OptionsScreenMixin extends Screen {
     protected OptionsScreenMixin(Component title) { super(title); }
     @Inject(method = "init", at = @At("TAIL"))
     private void customicon$button(CallbackInfo ci) {
-        addRenderableWidget(Button.builder(Component.translatable("customicon.button"), b -> ClientUi.show(minecraft, new IconScreen(this)))
+        addRenderableWidget(Button.builder(IconText.of("customicon.button"), b -> ClientUi.show(minecraft, new IconScreen(this)))
             .bounds(width - 84, 4, 80, 20).build());
     }
 }

@@ -1,7 +1,7 @@
 plugins { id 'net.fabricmc.fabric-loom' version '1.17.12' }
 def targets = new groovy.json.JsonSlurper().parse(file('versions.json'))
 def target = targets.find { it.minecraft == project.property('mc') }
-version = "3.0.0+mc${target.minecraft}"
+version = "3.0.1+mc${target.minecraft}"
 group = 'com.customicon'
 base { archivesName = 'icon-modifier' }
 layout.buildDirectory = file("build/${target.minecraft}")
