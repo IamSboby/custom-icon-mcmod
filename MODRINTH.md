@@ -51,6 +51,6 @@ The mod changes the operating-system window icon and, where supported by the des
 
 Windows and Linux/X11 are the intended targets. macOS Dock and Wayland icon behavior are not supported targets. Minecraft 26.3 uses an SDL backend; earlier builds use GLFW.
 
-**3.0.1 is a beta update in testing.** It fixes missing menu labels, restores the normal Minecraft menu background, and adds a native PNG picker. Runtime testing on every version and platform is still pending.
+**3.0.1 is a beta.** All 11 targets passed compilation and automated PNG/translation tests in GitHub CI. Windows testing on Minecraft 26.3 confirmed readable labels, the normal menu background, native PNG selection/cancellation, import, restore and reload. Other versions and platforms still need in-game testing.
 
 [Source code](https://github.com/ReversalMC/custom-icon-mcmod) · [Report an issue](https://github.com/ReversalMC/custom-icon-mcmod/issues)
